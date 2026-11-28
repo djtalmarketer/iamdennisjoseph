@@ -72,6 +72,11 @@ section{padding:110px 0}
 .tagline{font:600 clamp(16px,1.45vw,19px)/1.5 var(--sans);letter-spacing:-.005em;margin-bottom:14px;max-width:600px}
 .hero .lede{margin-bottom:32px}.hero .lede+.lede{margin-top:-18px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
+.reach{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:22px;max-width:520px}
+.reach a{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:500;transition:.2s}
+.reach-mail{color:var(--text)}.reach-mail svg{color:var(--sky)}.reach-mail:hover{color:var(--sky)}
+.reach-wa{color:#fff;background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.55);padding:10px 16px;border-radius:999px}
+.reach-wa svg{color:#25d366}.reach-wa:hover{background:rgba(37,211,102,.24)}
 .hero .cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px}
 .photo{position:relative}
 .photo:before{content:"";position:absolute;inset:8% 4% 0;border-radius:28px;background:var(--gradbtn);opacity:.4;filter:blur(40px)}
@@ -296,7 +301,7 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
   .hero-grid>div:first-child{display:contents}
   .hero-grid .where{order:1;align-self:flex-start}.hero-grid h1{order:2}.hero-grid .role{order:3}
   .hero-grid .photo{order:4;margin:0 0 30px;width:100%}
-  .hero-grid .tagline{order:5}.hero-grid .lede{order:6}.hero-grid .cta{order:7}
+  .hero-grid .tagline{order:5}.hero-grid .lede{order:6}.hero-grid .cta{order:7}.hero-grid .reach{order:8}
   .photo{max-width:420px}
   .keys{grid-template-columns:1fr 1fr}
   .big,.tiles,.bars,.split{grid-column:span 12}
@@ -373,6 +378,10 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
           <a class="btn" href="#results">View proven results</a>
           <a class="btn" href="DENNIS-CV-2026.pdf" target="_blank" rel="noopener">Download CV</a>
           <a class="btn" href="#journey">View my experience</a>
+        </div>
+        <div class="reach">
+          <a class="reach-mail" href="mailto:dennisjosephbug.os@gmail.com"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>dennisjosephbug.os@gmail.com</a>
+          <a class="reach-wa" href="https://wa.me/971545271080" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Zm0 17.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.7Zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.2Z"/></svg>WhatsApp +971 54 527 1080</a>
         </div>
       </div>
       <div class="photo">
