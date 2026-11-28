@@ -10,6 +10,7 @@
 <meta property="og:image" content="https://dennisjoseph.vercel.app/img/me/hero.jpg">
 <meta property="og:url" content="https://dennisjoseph.vercel.app/">
 <meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -49,7 +50,7 @@ section{padding:110px 0}
 .nav{position:fixed;inset:16px 0 auto;z-index:50;display:flex;justify-content:center;padding:0 12px}
 .nav-in{display:flex;align-items:center;gap:6px;padding:7px 7px 7px 16px;border:1px solid var(--line2);border-radius:999px;background:rgba(18,14,24,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .mark{display:flex;align-items:center;gap:8px;font:800 14px var(--sans);letter-spacing:.06em;margin-right:14px;white-space:nowrap}
-.mark:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grad);box-shadow:0 0 12px var(--pink)}
+.mark img{height:28px;width:auto;filter:drop-shadow(0 0 8px rgba(79,123,255,.55))}
 .links{display:flex}
 .links a{font:600 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:11px 12px;border-radius:999px;transition:.2s}
 .links a:hover{color:var(--text);background:var(--card2)}
@@ -334,7 +335,7 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
 
 <header class="nav">
   <div class="nav-in">
-    <a href="#top" class="mark" aria-label="Dennis Joseph, back to top">DENNIS.J</a>
+    <a href="#top" class="mark" aria-label="Dennis Joseph, back to top"><img src="img/logo.png" alt="" width="21" height="28">DENNIS.J</a>
     <nav class="links" aria-label="Sections">
       <a href="#results">Results</a>
       <a href="#case-studies">Case studies</a>
