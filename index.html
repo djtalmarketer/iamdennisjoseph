@@ -27,7 +27,7 @@
   --r:20px; --max:1180px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg);color:var(--text);font:300 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
   radial-gradient(40% 35% at 8% 6%,rgba(255,122,89,.16),transparent 70%),
@@ -43,7 +43,8 @@ img{display:block;max-width:100%}
 h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.06}
 h2{font-size:clamp(32px,5vw,56px);margin:16px 0 16px;max-width:820px}
 .lede{color:var(--muted);max-width:660px;font-size:17px}
-section{padding:110px 0}
+section{padding:76px 0}
+main>section:not(.hero):not(.sub)+section:not(.sub){border-top:1px solid var(--line)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
 
 /* nav */
@@ -72,11 +73,17 @@ section{padding:110px 0}
 .tagline{font:600 clamp(16px,1.45vw,19px)/1.5 var(--sans);letter-spacing:-.005em;margin-bottom:14px;max-width:600px}
 .hero .lede{margin-bottom:32px}.hero .lede+.lede{margin-top:-18px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.reach{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:22px;max-width:520px}
-.reach a{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:500;transition:.2s}
-.reach-mail{color:var(--text)}.reach-mail svg{color:var(--sky)}.reach-mail:hover{color:var(--sky)}
-.reach-wa{color:#fff;background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.55);padding:10px 16px;border-radius:999px}
-.reach-wa svg{color:#25d366}.reach-wa:hover{background:rgba(37,211,102,.24)}
+.reach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;max-width:520px}
+.reach a{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;border:1px solid var(--line2);background:var(--card);transition:.2s;min-width:0}
+.reach a:hover{transform:translateY(-1px)}
+.reach svg{flex:none;width:34px;height:34px;padding:8px;border-radius:50%}
+.reach span{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.reach small{font:600 10.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.reach em{font-style:normal;font-weight:600;font-size:13.5px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reach em.short{display:none}
+.reach-mail svg{color:#fff;background:var(--gradbtn)}.reach-mail:hover{border-color:rgba(147,197,253,.5)}
+.reach-wa svg{color:#fff;background:#25d366}.reach-wa:hover{border-color:rgba(37,211,102,.6)}
+@media (max-width:520px){.reach em.long{display:none}.reach em.short{display:block}}
 .hero .cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px}
 .photo{position:relative}
 .photo:before{content:"";position:absolute;inset:8% 4% 0;border-radius:28px;background:var(--gradbtn);opacity:.4;filter:blur(40px)}
@@ -216,9 +223,29 @@ section{padding:110px 0}
 .contact .cta{justify-content:center}
 .contact .mail{display:block;margin-top:26px;color:var(--muted);font-size:15px}
 .contact .mail:hover{color:var(--text)}
-footer{border-top:1px solid var(--line);padding:26px 0;color:var(--faint);font-size:13px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:56px 0 26px;color:var(--faint);font-size:13.5px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px}
+.foot-brand p{margin-top:14px;color:var(--muted);max-width:260px;line-height:1.5}
+.foot-grid h4{font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--text);margin-bottom:14px}
+.foot-grid nav,.foot-grid>div:last-child{display:flex;flex-direction:column;gap:9px}
+.foot-grid a{color:var(--muted);overflow-wrap:anywhere}
 footer a:hover{color:var(--text)}
+.foot-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+@media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand,.foot-grid>div:last-child{grid-column:1/-1}}
+/* sub pages (#casestudies, #creatives) */
+.sub{display:none;padding-top:130px}
+body.on-sub main>*:not(.sub){display:none}
+body.on-sub .sub:not([hidden]){display:block}
+.back{display:flex;width:fit-content;align-items:center;gap:6px;font-size:14px;color:var(--sky);margin-bottom:26px}
+.back:hover{color:var(--text)}
+.more-cta{display:flex;justify-content:center;margin-top:28px}
+.feature{margin:34px 0 0;padding:26px;border:1px solid rgba(147,197,253,.35);border-radius:20px;background:linear-gradient(135deg,rgba(59,130,246,.14),rgba(30,64,175,.06))}
+.feature h3{font-size:clamp(22px,2.4vw,28px);margin:14px 0 8px}
+.feature p{color:var(--muted);max-width:720px;font-size:15.5px}
+.feature .client{margin:20px 0 0}
+.teaser .fig{display:block}
+.teaser .cap{display:block;padding:14px 16px;font-size:13.5px;color:var(--muted)}
+.teaser .cap b{display:block;color:var(--text);font-weight:600;margin-bottom:2px}
 
 
 /* logo band */
@@ -318,7 +345,7 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
 }
 @media (max-width:640px){
   .wrap{padding:0 16px}
-  section{padding:80px 0}
+  section{padding:56px 0}
   .hero{padding:110px 0 56px}
   .hero h1{font-size:clamp(36px,10.5vw,48px)}
   .keys,.why,.tiles,.lp-grid,.kit,.two,.journey,.pipe,.cs-grid,.wide{grid-template-columns:1fr}
@@ -339,6 +366,7 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
   body:before{display:none}
   section{padding:32px 0;break-inside:avoid}
   .lp[hidden]{display:flex}
+  .sub,.sub[hidden]{display:block!important}
 }
 </style>
 </head>
@@ -352,9 +380,9 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
       <a href="#results">Results</a>
       <a href="#case-studies">Case studies</a>
       <a href="#journey">Career</a>
-      <a href="#landing-pages">Work</a>
+      <a href="#creatives">Work</a>
       <a href="#toolkit">Toolkit</a>
-      <a href="#community">Community</a>
+      <a href="#community">Industry</a>
     </nav>
     <a class="btn primary" href="#contact">Say hi</a>
   </div>
@@ -380,8 +408,8 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
           <a class="btn" href="#journey">View my experience</a>
         </div>
         <div class="reach">
-          <a class="reach-mail" href="mailto:dennisjosephbug.os@gmail.com"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>dennisjosephbug.os@gmail.com</a>
-          <a class="reach-wa" href="https://wa.me/971545271080" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Zm0 17.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.7Zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.2Z"/></svg>WhatsApp +971 54 527 1080</a>
+          <a class="reach-mail" href="mailto:dennisjosephbug.os@gmail.com"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span><small>Email</small><em class="long">dennisjosephbug.os@gmail.com</em><em class="short">Email me</em></span></a>
+          <a class="reach-wa" href="https://wa.me/971545271080" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Zm0 17.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.7Zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.2Z"/></svg><span><small>WhatsApp</small><em class="long">+971 54 527 1080</em><em class="short">Chat now</em></span></a>
         </div>
       </div>
       <div class="photo">
@@ -520,27 +548,6 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
         <div class="row"><span>Annual ad spend managed across Meta, Google and LinkedIn</span><b>AED 3M+</b></div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- 03 CASE STUDIES -->
-<section id="case-studies">
-  <div class="wrap">
-    <div class="lp-head">
-      <div>
-        <span class="label"><b>03</b> · Case studies</span>
-        <h2>Campaigns, start to finish.</h2>
-        <p class="lede">Selected campaigns with the creative that ran and the numbers that came back from the CRM. Click any image to enlarge it.</p>
-      </div>
-      <div class="filters" role="group" aria-label="Filter case studies" id="cs-filters">
-        <button class="chip" data-f="all" aria-pressed="true">All</button>
-        <button class="chip" data-f="driven" aria-pressed="false">Driven</button>
-        <button class="chip" data-f="bh" aria-pressed="false">Betterhomes</button>
-        <button class="chip" data-f="event" aria-pressed="false">Events &amp; international</button>
-      </div>
-    </div>
-    <div class="cs-grid" id="cs-grid"></div>
-
     <div class="deals-h"><h3>Closed deals from my campaigns</h3><span>Deal announcements for sales that came from campaign leads</span></div>
     <div class="deals">
       <img src="img/deck/deal-1.jpg" alt="Sold announcement" loading="lazy" data-cap="Closed deal from campaign leads">
@@ -554,6 +561,23 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
     </div>
   </div>
 </section>
+
+<!-- 03 CASE STUDIES -->
+<section id="case-studies">
+  <div class="wrap">
+    <div class="lp-head">
+      <div>
+        <span class="label"><b>03</b> · Case studies</span>
+        <h2>Campaigns, start to finish.</h2>
+        <p class="lede">Four highlights with the creative that ran and the numbers that came back from the CRM. Click any image to enlarge it.</p>
+      </div>
+      <a class="btn" href="#casestudies">View all case studies →</a>
+    </div>
+    <div class="cs-grid" id="cs-top"></div>
+    <div class="more-cta"><a class="btn primary" href="#casestudies">View all 13 case studies →</a></div>
+  </div>
+</section>
+
 
 <!-- 04 JOURNEY -->
 <section id="journey">
@@ -626,28 +650,14 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
       <div>
         <span class="label"><b>06</b> · Landing pages &amp; creative</span>
         <h2>Pages behind my campaigns.</h2>
-        <p class="lede">Live landing pages for paid campaigns, each written for one market and one action. Open any of them to see the full page.</p>
+        <p class="lede">Roadshow landing pages, campaign pages, social posts and brand videos, each built for one market and one action.</p>
       </div>
-      <div class="filters" role="group" aria-label="Filter landing pages">
-        <button class="chip" data-f="all" aria-pressed="true">All</button>
-        <button class="chip" data-f="event" aria-pressed="false">Roadshows</button>
-        <button class="chip" data-f="lead" aria-pressed="false">Lead gen</button>
-      </div>
+      <a class="btn" href="#creatives">View landing pages &amp; creative →</a>
     </div>
-    <div class="client">
-      <div><b>Client:</b> Quantum Global Residency</div>
-      <div><b>Sector:</b> EB-5 U.S. Green Card investment</div>
-      <div><b>Base:</b> Dubai</div>
-      <div><b>Year:</b> 2026</div>
-    </div>
-    <div class="lp-grid" id="lp-grid"></div>
-    <p class="note">Screenshots taken 25 November 2026 at 1440px desktop and 390px phone width. Pages are owned by the client.</p>
-
-    <h3 class="sub">More creative work</h3>
-    <div class="wide">
-      <figure class="card fig"><img src="img/deck/lp-betterhomes-pages.jpg" alt="Betterhomes website and landing pages" loading="lazy" data-cap="Betterhomes website and landing pages"><figcaption><b>Betterhomes landing pages</b>Website and campaign pages for bhomes.com.</figcaption></figure>
-      <figure class="card fig"><img src="img/deck/social-posts.jpg" alt="Betterhomes social media posts" loading="lazy" data-cap="Betterhomes social media posts"><figcaption><b>Social media posts</b>Reels and stories for Betterhomes' organic channels.</figcaption></figure>
-      <figure class="card fig"><img src="img/deck/cs-brand-videos.jpg" alt="Betterhomes brand awareness video ads" loading="lazy" data-cap="Betterhomes brand awareness video campaign"><figcaption><b>Brand awareness videos</b>YouTube and social video series for Betterhomes.</figcaption></figure>
+    <div class="wide teaser">
+      <a class="card fig" href="#creatives"><img src="img/rs-dubai.jpg" alt="EB-5 Roadshow Dubai landing page" loading="lazy"><span class="cap"><b>EB-5 roadshows</b>Dubai, Mumbai, Singapore and Hong Kong.</span></a>
+      <a class="card fig" href="#creatives"><img src="img/deck/lp-betterhomes-pages.jpg" alt="Betterhomes website and landing pages" loading="lazy"><span class="cap"><b>Betterhomes landing pages</b>Website and campaign pages.</span></a>
+      <a class="card fig" href="#creatives"><img src="img/deck/social-posts.jpg" alt="Betterhomes social media posts" loading="lazy"><span class="cap"><b>Social and video</b>Reels, stories and brand videos.</span></a>
     </div>
   </div>
 </section>
@@ -713,10 +723,10 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
   </div>
 </section>
 
-<!-- 08 COMMUNITY -->
+<!-- 08 INDUSTRY ENGAGEMENT -->
 <section id="community">
   <div class="wrap">
-    <span class="label"><b>08</b> · Community</span>
+    <span class="label"><b>08</b> · Industry engagement</span>
     <h2>Learning with the platforms.</h2>
     <p class="lede">Meta and Google partner communities, summits and real estate marketing groups I take part in.</p>
     <div class="comm">
@@ -727,6 +737,58 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
       <figure><img src="img/deck/ev-google-1.jpg" alt="With Google's growth account manager" loading="lazy" data-cap="With Google growth account manager"><figcaption>Google growth AMs</figcaption></figure>
       <figure class="w2"><img src="img/deck/ev-marketeers-summit.jpg" alt="The Marketeers Summit, August 2024" loading="lazy" data-cap="The Marketeers Summit, August 2024"><figcaption>The Marketeers Summit 2024</figcaption></figure>
       <figure class="w2"><img src="img/deck/ev-leaders-group.jpg" alt="Real estate marketeers, The Leader's Group" loading="lazy" data-cap="Real Estate Marketeers, The Leader's Group"><figcaption>Real Estate Marketeers</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+
+<!-- PAGE: ALL CASE STUDIES (#casestudies) -->
+<section class="sub" id="casestudies" hidden>
+  <div class="wrap">
+    <a class="back" href="#case-studies">← Back to portfolio</a>
+    <div class="lp-head">
+      <div>
+        <span class="label">Case studies</span>
+        <h2>All campaigns, start to finish.</h2>
+        <p class="lede">Every campaign with the creative that ran and the numbers that came back from the CRM. Click any image to enlarge it.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter case studies" id="cs-filters">
+        <button class="chip" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" data-f="driven" aria-pressed="false">Driven</button>
+        <button class="chip" data-f="bh" aria-pressed="false">Betterhomes</button>
+        <button class="chip" data-f="event" aria-pressed="false">Events &amp; international</button>
+      </div>
+    </div>
+    <div class="cs-grid" id="cs-grid"></div>
+  </div>
+</section>
+
+<!-- PAGE: LANDING PAGES & CREATIVE (#creatives) -->
+<section class="sub" id="creatives" hidden>
+  <div class="wrap">
+    <a class="back" href="#landing-pages">← Back to portfolio</a>
+    <span class="label">Landing pages &amp; creative</span>
+    <h2>Pages behind my campaigns.</h2>
+    <p class="lede">Live landing pages and creative for paid campaigns, each written for one market and one action. Open any page to see it in full.</p>
+    <div class="feature">
+      <span class="tag">Featured · Roadshow campaign</span>
+      <h3>EB-5 roadshows in four cities</h3>
+      <p>One landing page per city for Quantum Global Residency's EB-5 U.S. Green Card roadshows, each with its own market angle, all driving private session bookings from Meta Ads.</p>
+      <div class="client">
+        <div><b>Client:</b> Quantum Global Residency</div>
+        <div><b>Sector:</b> EB-5 U.S. Green Card investment</div>
+        <div><b>Cities:</b> Dubai, Mumbai, Singapore, Hong Kong</div>
+        <div><b>Year:</b> 2026</div>
+      </div>
+    </div>
+    <div class="lp-grid" id="lp-grid"></div>
+    <p class="note">Screenshots taken 25 November 2026 at 1440px desktop and 390px phone width. Pages are owned by the client.</p>
+
+    <h3 class="sub">More creative work</h3>
+    <div class="wide">
+      <figure class="card fig"><img src="img/deck/lp-betterhomes-pages.jpg" alt="Betterhomes website and landing pages" loading="lazy" data-cap="Betterhomes website and landing pages"><figcaption><b>Betterhomes landing pages</b>Website and campaign pages for bhomes.com.</figcaption></figure>
+      <figure class="card fig"><img src="img/deck/social-posts.jpg" alt="Betterhomes social media posts" loading="lazy" data-cap="Betterhomes social media posts"><figcaption><b>Social media posts</b>Reels and stories for Betterhomes' organic channels.</figcaption></figure>
+      <figure class="card fig"><img src="img/deck/cs-brand-videos.jpg" alt="Betterhomes brand awareness video ads" loading="lazy" data-cap="Betterhomes brand awareness video campaign"><figcaption><b>Brand awareness videos</b>YouTube and social video series for Betterhomes.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -750,7 +812,30 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
 
 <dialog class="lb" id="lb" aria-label="Image preview"><button type="button" aria-label="Close" onclick="this.closest('dialog').close()">×</button><img alt=""><p></p></dialog>
 
-<footer><div class="wrap"><span>© 2026 Dennis Joseph Bug-os</span><a href="https://djtalmarketer.github.io/">← Main site</a></div></footer>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="mark" aria-label="Dennis Joseph, back to top"><img src="img/logo.png" alt="" width="21" height="28">DENNIS.J</a>
+        <p>Head of Performance and Digital Acquisition. Based in Dubai, UAE.</p>
+      </div>
+      <nav aria-label="Portfolio sections">
+        <h4>Portfolio</h4>
+        <a href="#about">About</a><a href="#results">Results</a><a href="#case-studies">Case studies</a><a href="#journey">Career</a>
+        <a href="#pipeline">How I work</a><a href="#toolkit">Toolkit &amp; reporting</a><a href="#community">Industry engagement</a><a href="#contact">Say hi</a>
+      </nav>
+      <nav aria-label="More pages">
+        <h4>More pages</h4>
+        <a href="#casestudies">All case studies</a><a href="#creatives">Landing pages &amp; creative</a><a href="DENNIS-CV-2026.pdf" target="_blank" rel="noopener">Download CV</a>
+      </nav>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:dennisjosephbug.os@gmail.com">dennisjosephbug.os@gmail.com</a><a href="https://wa.me/971545271080" target="_blank" rel="noopener">WhatsApp +971 54 527 1080</a>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Dennis Joseph Bug-os</span><a href="https://djtalmarketer.github.io/">djtalmarketer.github.io</a></div>
+  </div>
+</footer>
 
 <script>
 // Landing pages: add a new object here to add a card.
@@ -774,17 +859,7 @@ const PAGES = [
     url:"https://roadshow.quantumglobalresidency.com/hong-kong/",
     hook:"Keep Hong Kong as home, with a permanent second base in America.",
     market:"Hong Kong", when:"20–21 Nov 2026 · The St. Regis",
-    goal:"Book a private EB-5 session", channel:"Meta Ads" },
-  { f:"lead", img:"eb5", title:"EB-5 deadline page",
-    url:"https://eb5.quantumglobalresidency.com/",
-    hook:"File by 31 December to lock in the USD 800,000 minimum.",
-    market:"Global investors", when:"Deadline campaign, 2026",
-    goal:"Eligibility review call", channel:"Meta Ads" },
-  { f:"lead", img:"h1b", title:"H-1B to Green Card quiz",
-    url:"https://h1b.quantumglobalresidency.com/",
-    hook:"A 2-minute quiz for H-1B holders looking for a faster route.",
-    market:"H-1B visa holders", when:"Quiz funnel, 2026",
-    goal:"Complete the qualifying quiz", channel:"Meta Ads" }
+    goal:"Book a private EB-5 session", channel:"Meta Ads" }
 ];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const grid = document.getElementById("lp-grid");
@@ -795,7 +870,7 @@ grid.innerHTML = PAGES.map(p => `
       <img class="m" src="img/${p.img}-m.jpg" alt="" loading="lazy">
     </a>
     <div class="lp-body">
-      <div class="lp-meta"><span>${p.f === "event" ? "Event roadshow" : "Lead generation"}</span><span>${esc(p.channel)}</span></div>
+      <div class="lp-meta"><span>Event roadshow</span><span>${esc(p.channel)}</span></div>
       <h3>${esc(p.title)}</h3>
       <p class="hook">“${esc(p.hook)}”</p>
       <dl><dt>Market</dt><dd>${esc(p.market)}</dd><dt>When</dt><dd>${esc(p.when)}</dd><dt>Goal</dt><dd>${esc(p.goal)}</dd></dl>
@@ -845,8 +920,9 @@ const CASES = [
     text:"Segmented SMS by property type, budget and buyer interest, with lead routing and agent follow-up.",
     kpis:[["AED 5.31M","Closed transaction"],["60/40","Payment-plan offer"]] }
 ];
-const csGrid = document.getElementById("cs-grid");
-csGrid.innerHTML = CASES.map(c => `
+// Home-page highlights: change these titles to choose which four appear.
+const HIGHLIGHTS = ["Mamsha Gardens", "Japan roadshow", "California Village", "DIFC campaign"];
+const csCard = c => `
   <article class="card cs" data-f="${c.f}">
     <div class="cs-imgs${c.fit ? " fit" : ""}">${c.imgs.map((m,i) => `<img src="img/deck/${m}.jpg" alt="${esc(c.title)} campaign creative ${i+1}" loading="lazy" data-cap="${esc(c.title)} · ${esc(c.brand)}">`).join("")}</div>
     <div class="cs-body">
@@ -855,7 +931,10 @@ csGrid.innerHTML = CASES.map(c => `
       <p>${esc(c.text)}</p>
       <div class="kpis">${c.kpis.map(k => `<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join("")}</div>
     </div>
-  </article>`).join("");
+  </article>`;
+const csGrid = document.getElementById("cs-grid");
+csGrid.innerHTML = CASES.map(csCard).join("");
+document.getElementById("cs-top").innerHTML = HIGHLIGHTS.map(t => CASES.find(c => c.title === t)).filter(Boolean).map(csCard).join("");
 
 // Filters (landing pages and case studies)
 function wireFilters(group, items){
@@ -865,7 +944,6 @@ function wireFilters(group, items){
     items().forEach(c => c.hidden = f !== "all" && c.dataset.f !== f);
   }));
 }
-wireFilters(document.querySelector("#landing-pages .filters"), () => grid.querySelectorAll(".lp"));
 wireFilters(document.getElementById("cs-filters"), () => csGrid.querySelectorAll(".cs"));
 
 // Lightbox for any image with data-cap
@@ -879,6 +957,21 @@ document.addEventListener("click", e => {
   lb.showModal();
 });
 lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+
+// Sub pages: #casestudies and #creatives show on their own; any other link returns to the portfolio.
+const SUBS = ["casestudies", "creatives"];
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  const onSub = SUBS.includes(h);
+  document.body.classList.toggle("on-sub", onSub);
+  document.querySelectorAll(".sub").forEach(x => x.hidden = x.id !== h);
+  requestAnimationFrame(() => {
+    if (onSub) window.scrollTo({top:0, behavior:"instant"});
+    else if (h) { const t = document.getElementById(h); if (t) t.scrollIntoView({behavior:"instant"}); }
+  });
+}
+addEventListener("hashchange", route);
+route();
 </script>
 </body>
 </html>
