@@ -91,9 +91,12 @@ main>section:not(.hero):not(.sub)+section:not(.sub),main>section.contact{border-
 .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 32%}
 .badge{position:absolute;left:14px;bottom:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;background:rgba(18,14,24,.82);backdrop-filter:blur(10px);border:1px solid var(--line2);padding:10px 14px;border-radius:14px}
 .badge b{font-weight:600}
-.certs-hero{position:absolute;top:14px;right:14px;z-index:2;display:flex;flex-direction:column;gap:7px;width:clamp(104px,30%,150px)}
-.photo .certs-hero img{aspect-ratio:auto;object-fit:fill;display:block;width:100%;height:auto;border-radius:7px;box-shadow:0 6px 18px -6px rgba(0,0,0,.6);cursor:zoom-in;transition:transform .2s}
-.photo .certs-hero img:hover{transform:scale(1.04)}
+.certs-hero{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;align-items:center}
+.photo .certs-hero img{aspect-ratio:auto;object-fit:fill;display:block;width:100%;height:auto;border-radius:9px;box-shadow:0 8px 22px -10px rgba(37,99,235,.55);cursor:zoom-in;transition:transform .2s}
+.photo .certs-hero img:hover{transform:translateY(-2px)}
+.cert-badges{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px;align-items:center}
+.cert-badges img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 30px -14px rgba(37,99,235,.55);cursor:zoom-in;transition:transform .2s}
+.cert-badges img:hover{transform:translateY(-2px)}
 .badge span{color:var(--muted);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .badge .flag{width:20px;height:10px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 .funnel{display:flex;justify-content:space-between;margin-top:56px;position:relative;padding:22px 10px 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
@@ -385,6 +388,7 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
   .capas{grid-template-columns:1fr 1fr}
   .cred{grid-template-columns:1fr}.cred .card{min-height:0}
   .quotes{grid-template-columns:1fr}
+  .cert-badges{grid-template-columns:1fr 1fr}
   .pipe{grid-template-columns:1fr 1fr}
   .cs-grid,.wide{grid-template-columns:1fr 1fr}
   .turn{grid-template-columns:1fr}
@@ -465,12 +469,11 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
       <div class="photo">
         <div class="photo-in">
           <img src="img/me/hero.jpg" alt="Portrait of Dennis Joseph Bug-os" width="400" height="500">
-          <div class="certs-hero" aria-label="Certifications">
-            <img src="img/badge-google-ads.jpg" alt="Google Ads Certified" width="984" height="250" data-cap="Google Ads Certified">
-            <img src="img/badge-meta-ai-performance.jpg" alt="Meta Certified AI and Performance Marketing Specialist" width="984" height="284" data-cap="Meta Certified · AI and Performance Marketing Specialist">
-            <img src="img/badge-meta-digital-marketing.jpg" alt="Meta Certified Digital Marketing Associate" width="984" height="284" data-cap="Meta Certified · Digital Marketing Associate">
-          </div>
           <div class="badge"><b>Provident Real Estate</b><span>Digital Marketing Lead <svg class="flag" viewBox="0 0 1200 600" width="20" height="10" role="img" aria-label="Philippines"><rect width="1200" height="300" fill="#0038a8"/><rect y="300" width="1200" height="300" fill="#ce1126"/><path d="M0 0 519.6 300 0 600z" fill="#fff"/><g fill="#fcd116"><circle cx="180" cy="300" r="62"/><g stroke="#fcd116" stroke-width="22" stroke-linecap="round"><path d="M180 190v-40M180 410v40M70 300h-40M290 300h40M102 222l-28-28M258 378l28 28M258 222l28-28M102 378l-28 28"/></g><circle cx="62" cy="68" r="26"/><circle cx="62" cy="532" r="26"/><circle cx="455" cy="300" r="26"/></g></svg></span></div>
+        </div>
+        <div class="certs-hero" aria-label="Certifications">
+          <img src="img/badge-google-ads.jpg" alt="Google Ads Certified" width="984" height="250" data-cap="Google Ads Certified">
+          <img src="img/badge-meta-ai-performance.jpg" alt="Meta Certified AI and Performance Marketing Specialist" width="984" height="284" data-cap="Meta Certified · AI and Performance Marketing Specialist">
         </div>
       </div>
     </div>
@@ -815,6 +818,11 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
       <div class="card"><span class="cred-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.1 1.5 2.6-.2.9 2.4 2.2 1.4-.6 2.5 1 2.4-1.9 1.8-.3 2.6-2.5.6-1.6 2.1-2.4-.9-2.4.9-1.6-2.1-2.5-.6-.3-2.6L2.7 15l1-2.4-.6-2.5 2.2-1.4.9-2.4 2.6.2z"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg></span><h3>B.Sc. Information Technology · STI College</h3><p>Bachelor's degree completed in 2014 on a full scholarship.</p></div>
       <div class="card"><span class="cred-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.1 1.5 2.6-.2.9 2.4 2.2 1.4-.6 2.5 1 2.4-1.9 1.8-.3 2.6-2.5.6-1.6 2.1-2.4-.9-2.4.9-1.6-2.1-2.5-.6-.3-2.6L2.7 15l1-2.4-.6-2.5 2.2-1.4.9-2.4 2.6.2z"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg></span><h3>Degree recognition · UAE Ministry of Higher Education</h3><p>Bachelor's degree recognised by the UAE Ministry of Higher Education and Scientific Research (MOHESR) in June 2026, with a positive DataFlow verification.</p></div>
       <div class="card"><span class="cred-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.1 1.5 2.6-.2.9 2.4 2.2 1.4-.6 2.5 1 2.4-1.9 1.8-.3 2.6-2.5.6-1.6 2.1-2.4-.9-2.4.9-1.6-2.1-2.5-.6-.3-2.6L2.7 15l1-2.4-.6-2.5 2.2-1.4.9-2.4 2.6.2z"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg></span><h3>US equivalency</h3><p>Information Systems Analyst.</p></div>
+    </div>
+    <div class="cert-badges" aria-label="Platform certifications">
+      <img src="img/badge-google-ads.jpg" alt="Google Ads Certified" width="984" height="250" loading="lazy" data-cap="Google Ads Certified">
+      <img src="img/badge-meta-ai-performance.jpg" alt="Meta Certified AI and Performance Marketing Specialist" width="984" height="284" loading="lazy" data-cap="Meta Certified · AI and Performance Marketing Specialist">
+      <img src="img/badge-meta-digital-marketing.jpg" alt="Meta Certified Digital Marketing Associate" width="984" height="284" loading="lazy" data-cap="Meta Certified · Digital Marketing Associate">
     </div>
     <div class="two">
       <div class="card list">
