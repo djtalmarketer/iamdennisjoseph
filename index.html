@@ -217,7 +217,9 @@ main>section:not(.hero):not(.sub)+section:not(.sub),main>section.contact{border-
 .quote blockquote{margin:0 0 26px;font-size:16px;line-height:1.7;color:#e6e0ee}
 .quote figcaption{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:20px;border-top:1px solid var(--line)}
 .quote .av{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid rgba(147,197,253,.5)}
-.quote.wide-q{grid-column:1/-1}
+.quotes.three{grid-template-columns:repeat(3,1fr)}
+.quotes.full{grid-template-columns:1fr;max-width:880px}
+.quotes.full .quote blockquote{font-size:16.5px}
 .quote blockquote p+p{margin-top:14px}
 .quote .who{display:flex;flex-direction:column;gap:3px;min-width:0}
 .quote .who b{font-weight:600;font-size:15.5px}
@@ -390,7 +392,7 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
   .kit{grid-template-columns:1fr 1fr}
   .capas{grid-template-columns:1fr 1fr}
   .cred{grid-template-columns:1fr}.cred .card{min-height:0}
-  .quotes{grid-template-columns:1fr}
+  .quotes,.quotes.three{grid-template-columns:1fr}
   .cert-badges{grid-template-columns:1fr 1fr;gap:10px}.cert-badges .tile{height:64px;padding:8px 10px}.cert-badges img{max-height:48px}
   .pipe{grid-template-columns:1fr 1fr}
   .cs-grid,.wide{grid-template-columns:1fr 1fr}
@@ -853,32 +855,33 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
 </section>
 
 <!-- 10 TESTIMONIALS -->
-<section id="testimonials">
+<section id="recommendations">
   <div class="wrap">
-    <span class="label"><b>10</b> · Testimonials</span>
-    <h2>What colleagues say.</h2>
-    <div class="quotes">
+    <div class="lp-head">
+      <div>
+        <span class="label"><b>10</b> · Testimonials</span>
+        <h2>What colleagues say.</h2>
+      </div>
+      <a class="btn" href="#testimonials">Read full recommendations →</a>
+    </div>
+    <div class="quotes three">
       <figure class="card quote">
         <span class="qmark" aria-hidden="true">“</span>
-        <blockquote>Having worked with Dennis, I’ve consistently been impressed by his attention to detail, analytical mindset, and commitment to delivering measurable results. His ability to optimise campaign performance, interpret complex data, and identify opportunities for improvement reflects a strong understanding of performance marketing and its impact on business growth.</blockquote>
-        <figcaption><img class="av" src="img/people/luis-beltran.jpg" alt="Luis Beltran" width="46" height="46" loading="lazy"><span class="who"><b>Luis Beltran</b><span>Chief Marketing Officer (CMO) · 25+ Years Driving Growth</span></span><a class="li" href="https://www.linkedin.com/in/lbeltran/" target="_blank" rel="noopener" aria-label="Luis Beltran on LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.81c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.89h-4v-11Z"/></svg></a></figcaption>
+        <blockquote><p>Having worked with Dennis, I’ve consistently been impressed by his attention to detail, analytical mindset, and commitment to delivering measurable results. His ability to optimise campaign performance, interpret complex data, and identify opportunities for improvement reflects a strong understanding of performance marketing and its impact on business growth.</p></blockquote>
+        <figcaption><img class="av" src="img/people/luis-beltran.jpg" alt="Luis Beltran" width="52" height="52" loading="lazy"><span class="who"><b>Luis Beltran</b><span>Chief Marketing Officer (CMO) · 25+ Years Driving Growth</span></span><a class="li" href="https://www.linkedin.com/in/lbeltran/" target="_blank" rel="noopener" aria-label="Luis Beltran on LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.81c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.89h-4v-11Z"/></svg></a></figcaption>
       </figure>
       <figure class="card quote">
         <span class="qmark" aria-hidden="true">“</span>
-        <blockquote>Dennis brings with him a wealth of experience in the real estate industry, which was clearly reflected in his understanding of client needs, market dynamics and property-related communications. His industry knowledge added valuable context to our work and helped align our marketing efforts with the expectations and behaviours of real estate audiences. He is also highly digitally savvy, contributing real value to our marketing team through his technical knowledge and solution-focused mindset. Dennis provided timely, effective support and approached tasks with initiative, creativity and a proactive attitude.</blockquote>
-        <figcaption><img class="av" src="img/people/claire-daubney.jpg" alt="Claire D’Aubney" width="46" height="46" loading="lazy"><span class="who"><b>Claire D’Aubney · Assoc CIPD</b><span>People Operations · HR Talent Acquisition</span></span><a class="li" href="https://www.linkedin.com/in/claire-simpson-00352991/" target="_blank" rel="noopener" aria-label="Claire D’Aubney on LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.81c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.89h-4v-11Z"/></svg></a></figcaption>
+        <blockquote><p>Dennis brings with him a wealth of experience in the real estate industry, which was clearly reflected in his understanding of client needs, market dynamics and property-related communications. His industry knowledge added valuable context to our work and helped align our marketing efforts with the expectations and behaviours of real estate audiences. He is also highly digitally savvy, contributing real value to our marketing team through his technical knowledge and solution-focused mindset. Dennis provided timely, effective support and approached tasks with initiative, creativity and a proactive attitude.</p></blockquote>
+        <figcaption><img class="av" src="img/people/claire-daubney.jpg" alt="Claire D’Aubney" width="52" height="52" loading="lazy"><span class="who"><b>Claire D’Aubney · Assoc CIPD</b><span>People Operations · HR Talent Acquisition</span></span><a class="li" href="https://www.linkedin.com/in/claire-simpson-00352991/" target="_blank" rel="noopener" aria-label="Claire D’Aubney on LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.81c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.89h-4v-11Z"/></svg></a></figcaption>
       </figure>
-      <figure class="card quote wide-q">
+      <figure class="card quote">
         <span class="qmark" aria-hidden="true">“</span>
-        <blockquote>
-          <p>I’ve had the opportunity to work with Dennis, and what stands out most is his ability to combine technical expertise with a strong understanding of business objectives. He approaches performance marketing with a strategic mindset, looking beyond campaign metrics to understand how marketing efforts contribute to lead quality, conversions, and overall business growth.</p>
-          <p>Dennis is highly knowledgeable in digital advertising, campaign optimisation, and performance analytics. He is proactive in identifying opportunities, solving challenges, and finding practical ways to improve results. His attention to detail, sense of ownership, and ability to manage multiple priorities make him someone you can confidently rely on.</p>
-          <p>What I particularly appreciate is his collaborative nature and willingness to share knowledge. He works effectively with different teams, communicates ideas clearly, and consistently brings a positive, solutions-oriented attitude to the workplace.</p>
-          <p>Dennis is a dependable and talented digital marketing professional who brings both expertise and genuine commitment to his work. I would gladly recommend him to any organisation looking for someone who can make a meaningful impact.</p>
-        </blockquote>
-        <figcaption><img class="av" src="img/people/mostafa-othman.jpg" alt="Mostafa Othman" width="46" height="46" loading="lazy"><span class="who"><b>Mostafa Othman</b><span>Growth &amp; Marketing Leader · Ex-Amazon, Uber · Scaling B2C / B2B &amp; Consumer Brands Across MENA · CMO / Director of Growth &amp; Marketing</span></span><a class="li" href="https://www.linkedin.com/in/mustafaothman/" target="_blank" rel="noopener" aria-label="Mostafa Othman on LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.81c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.89h-4v-11Z"/></svg></a></figcaption>
+        <blockquote><p>I’ve had the opportunity to work with Dennis, and what stands out most is his ability to combine technical expertise with a strong understanding of business objectives. He approaches performance marketing with a strategic mindset, looking beyond campaign metrics to understand how marketing efforts contribute to lead quality, conversions, and overall business growth.</p></blockquote>
+        <figcaption><img class="av" src="img/people/mostafa-othman.jpg" alt="Mostafa Othman" width="52" height="52" loading="lazy"><span class="who"><b>Mostafa Othman</b><span>Growth &amp; Marketing Leader · Ex-Amazon, Uber · Scaling B2C / B2B &amp; Consumer Brands Across MENA · CMO / Director of Growth &amp; Marketing</span></span><a class="li" href="https://www.linkedin.com/in/mustafaothman/" target="_blank" rel="noopener" aria-label="Mostafa Othman on LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.81c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.89h-4v-11Z"/></svg></a></figcaption>
       </figure>
     </div>
+    <div class="more-cta"><a class="btn primary" href="#testimonials">Read full recommendations →</a></div>
   </div>
 </section>
 
@@ -934,6 +937,33 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
   </div>
 </section>
 
+<!-- PAGE: FULL TESTIMONIALS (#testimonials) -->
+<section class="sub" id="testimonials" hidden>
+  <div class="wrap">
+    <a class="back" href="#recommendations">← Back to portfolio</a>
+    <span class="label">Testimonials</span>
+    <h2>Recommendations in full.</h2>
+    <p class="lede">What colleagues and leaders I've worked with wrote about working with me, word for word.</p>
+    <div class="quotes full">
+      <figure class="card quote">
+        <span class="qmark" aria-hidden="true">“</span>
+        <blockquote><p>From a professional standpoint, Dennis consistently demonstrated a meticulous attention to detail that elevated the quality of every campaign he managed. Whether optimizing ad performance, analyzing conversion data, or refining targeting parameters, he caught nuances that others might miss. His work ethic is something I genuinely admire. Dennis approaches every campaign with dedication and follows through on optimization and reporting, even when managing multiple initiatives simultaneously. What I appreciated most was his collaborative spirit. He actively contributed across different teams discussions, shared his performance data to inform broader strategy, and helped his colleagues understand the metrics that drive results.</p><p>On a personal level, Dennis brings warmth to any professional environment. He's genuinely friendly and approachable, making him someone teammates naturally turn to for guidance. His kindness shows in how he treats everyone with respect, whether explaining complex analytics to non-technical team members or working with external partners. I've also witnessed his generosity stepping in to help when someone needed support with campaign troubleshooting.</p><p>Dennis would be an asset to any organization, and I recommend him without reservation.</p></blockquote>
+        <figcaption><img class="av" src="img/people/luis-beltran.jpg" alt="Luis Beltran" width="52" height="52" loading="lazy"><span class="who"><b>Luis Beltran</b><span>Chief Marketing Officer (CMO) · 25+ Years Driving Growth</span></span><a class="li" href="https://www.linkedin.com/in/lbeltran/" target="_blank" rel="noopener" aria-label="Luis Beltran on LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.81c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.89h-4v-11Z"/></svg></a></figcaption>
+      </figure>
+      <figure class="card quote">
+        <span class="qmark" aria-hidden="true">“</span>
+        <blockquote><p>I've had the pleasure of working with Dennis and I can confidently say that he is a dedicated, hardworking and a dependable professional. Throughout our time working together, Dennis consistently brought a positive attitude, strong work ethic and a genuine willingness to support those around him. Whether working independently or as part of a team, Dennis always delivered high-quality results and maintained a consistently professional approach. He was not only reliable but also fun to work with, making every project more enjoyable.</p><p>Dennis brings with him a wealth of experience in the real estate industry, which was clearly reflected in his understanding of client needs, market dynamics and property-related communications. His industry knowledge added valuable context to our work and helped align our marketing efforts with the expectations and behaviours of real estate audiences. He is also highly digitally savvy, contributing real value to our marketing team through his technical knowledge and solution-focused mindset. Dennis provided timely, effective support and approached tasks with initiative, creativity and a proactive attitude.</p><p>Most notably, Dennis always had a smile on his face. Dennis would be a valuable asset to any team!</p></blockquote>
+        <figcaption><img class="av" src="img/people/claire-daubney.jpg" alt="Claire D’Aubney" width="52" height="52" loading="lazy"><span class="who"><b>Claire D’Aubney · Assoc CIPD</b><span>People Operations · HR Talent Acquisition</span></span><a class="li" href="https://www.linkedin.com/in/claire-simpson-00352991/" target="_blank" rel="noopener" aria-label="Claire D’Aubney on LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.81c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.89h-4v-11Z"/></svg></a></figcaption>
+      </figure>
+      <figure class="card quote">
+        <span class="qmark" aria-hidden="true">“</span>
+        <blockquote><p>I’ve had the opportunity to work with Dennis, and what stands out most is his ability to combine technical expertise with a strong understanding of business objectives. He approaches performance marketing with a strategic mindset, looking beyond campaign metrics to understand how marketing efforts contribute to lead quality, conversions, and overall business growth.</p><p>Dennis is highly knowledgeable in digital advertising, campaign optimisation, and performance analytics. He is proactive in identifying opportunities, solving challenges, and finding practical ways to improve results. His attention to detail, sense of ownership, and ability to manage multiple priorities make him someone you can confidently rely on.</p><p>What I particularly appreciate is his collaborative nature and willingness to share knowledge. He works effectively with different teams, communicates ideas clearly, and consistently brings a positive, solutions-oriented attitude to the workplace.</p><p>Dennis is a dependable and talented digital marketing professional who brings both expertise and genuine commitment to his work. I would gladly recommend him to any organisation looking for someone who can make a meaningful impact.</p></blockquote>
+        <figcaption><img class="av" src="img/people/mostafa-othman.jpg" alt="Mostafa Othman" width="52" height="52" loading="lazy"><span class="who"><b>Mostafa Othman</b><span>Growth &amp; Marketing Leader · Ex-Amazon, Uber · Scaling B2C / B2B &amp; Consumer Brands Across MENA · CMO / Director of Growth &amp; Marketing</span></span><a class="li" href="https://www.linkedin.com/in/mustafaothman/" target="_blank" rel="noopener" aria-label="Mostafa Othman on LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.81c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.89h-4v-11Z"/></svg></a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- 11 CONTACT -->
 <section class="contact" id="contact">
   <div class="wrap">
@@ -963,11 +993,11 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
       <nav aria-label="Portfolio sections">
         <h4>Portfolio</h4>
         <a href="#journey">Career</a><a href="#results">Results</a><a href="#case-studies">Case studies</a><a href="#about">Strategy</a>
-        <a href="#pipeline">How I work</a><a href="#toolkit">Toolkit &amp; reporting</a><a href="#community">Industry engagement</a><a href="#certifications">Certifications &amp; credentials</a><a href="#testimonials">Testimonials</a><a href="#contact">Let's talk</a>
+        <a href="#pipeline">How I work</a><a href="#toolkit">Toolkit &amp; reporting</a><a href="#community">Industry engagement</a><a href="#certifications">Certifications &amp; credentials</a><a href="#recommendations">Testimonials</a><a href="#contact">Let's talk</a>
       </nav>
       <nav aria-label="More pages">
         <h4>More pages</h4>
-        <a href="#casestudies">All case studies</a><a href="#creatives">Landing pages &amp; creative</a><a href="DENNIS-CV-2026.pdf" target="_blank" rel="noopener">Download CV</a>
+        <a href="#casestudies">All case studies</a><a href="#creatives">Landing pages &amp; creative</a><a href="#testimonials">Full testimonials</a><a href="DENNIS-CV-2026.pdf" target="_blank" rel="noopener">Download CV</a>
       </nav>
       <div>
         <h4>Contact</h4>
@@ -1122,7 +1152,7 @@ lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
 })();
 
 // Sub pages: #casestudies and #creatives show on their own; any other link returns to the portfolio.
-const SUBS = ["casestudies", "creatives"];
+const SUBS = ["casestudies", "creatives", "testimonials"];
 function route(){
   const h = decodeURIComponent(location.hash.slice(1));
   const onSub = SUBS.includes(h);
