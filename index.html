@@ -206,7 +206,18 @@ main>section:not(.hero):not(.sub)+section:not(.sub),main>section.contact{border-
 
 /* toolkit */
 .kit{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
-#certifications .two{margin-top:40px}
+#certifications .two{margin-top:16px}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;align-items:stretch}
+.quote{position:relative;display:flex;flex-direction:column;margin:0;padding:34px 30px 26px}
+.qmark{font:800 72px/1 var(--sans);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;height:44px;margin-bottom:6px}
+.quote blockquote{margin:0 0 26px;font-size:16px;line-height:1.7;color:#e6e0ee}
+.quote figcaption{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:20px;border-top:1px solid var(--line)}
+.quote .av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--sans);color:#fff;background:var(--gradbtn)}
+.quote .who{display:flex;flex-direction:column;gap:3px;min-width:0}
+.quote .who b{font-weight:600;font-size:15.5px}
+.quote .who span{color:var(--muted);font-size:13.5px;line-height:1.4}
+.quote .li{margin-left:auto;flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--sky);border:1px solid var(--line2);transition:.2s}
+.quote .li:hover{color:#fff;border-color:rgba(147,197,253,.6)}
 .cred{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
 .cred .card{padding:30px 28px;min-height:230px}
 .cred-ic{display:inline-flex;color:var(--sky);margin-bottom:20px}
@@ -373,6 +384,7 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
   .kit{grid-template-columns:1fr 1fr}
   .capas{grid-template-columns:1fr 1fr}
   .cred{grid-template-columns:1fr}.cred .card{min-height:0}
+  .quotes{grid-template-columns:1fr}
   .pipe{grid-template-columns:1fr 1fr}
   .cs-grid,.wide{grid-template-columns:1fr 1fr}
   .turn{grid-template-columns:1fr}
@@ -794,11 +806,16 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
 </section>
 
 
-<!-- 09 CERTIFICATIONS & AWARDS -->
+<!-- 09 CERTIFICATIONS & CREDENTIALS -->
 <section id="certifications">
   <div class="wrap">
-    <span class="label"><b>09</b> · Certifications &amp; awards</span>
-    <h2>Certified on the platforms I run.</h2>
+    <span class="label"><b>09</b> · Certifications &amp; credentials</span>
+    <h2>Certified, recognised and awarded.</h2>
+    <div class="cred">
+      <div class="card"><span class="cred-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.1 1.5 2.6-.2.9 2.4 2.2 1.4-.6 2.5 1 2.4-1.9 1.8-.3 2.6-2.5.6-1.6 2.1-2.4-.9-2.4.9-1.6-2.1-2.5-.6-.3-2.6L2.7 15l1-2.4-.6-2.5 2.2-1.4.9-2.4 2.6.2z"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg></span><h3>B.Sc. Information Technology · STI College</h3><p>Bachelor's degree completed in 2014 on a full scholarship.</p></div>
+      <div class="card"><span class="cred-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.1 1.5 2.6-.2.9 2.4 2.2 1.4-.6 2.5 1 2.4-1.9 1.8-.3 2.6-2.5.6-1.6 2.1-2.4-.9-2.4.9-1.6-2.1-2.5-.6-.3-2.6L2.7 15l1-2.4-.6-2.5 2.2-1.4.9-2.4 2.6.2z"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg></span><h3>Degree recognition · UAE Ministry of Higher Education</h3><p>Bachelor's degree recognised by the UAE Ministry of Higher Education and Scientific Research (MOHESR) in June 2026, with a positive DataFlow verification.</p></div>
+      <div class="card"><span class="cred-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.1 1.5 2.6-.2.9 2.4 2.2 1.4-.6 2.5 1 2.4-1.9 1.8-.3 2.6-2.5.6-1.6 2.1-2.4-.9-2.4.9-1.6-2.1-2.5-.6-.3-2.6L2.7 15l1-2.4-.6-2.5 2.2-1.4.9-2.4 2.6.2z"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg></span><h3>US equivalency</h3><p>Information Systems Analyst.</p></div>
+    </div>
     <div class="two">
       <div class="card list">
         <span class="tag">Certifications</span>
@@ -820,18 +837,26 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
   </div>
 </section>
 
-<!-- 10 CREDENTIALS -->
-<section id="credentials">
+<!-- 10 TESTIMONIALS -->
+<section id="testimonials">
   <div class="wrap">
-    <span class="label"><b>10</b> · Credentials</span>
-    <h2>Education and recognition.</h2>
-    <div class="cred">
-      <div class="card"><span class="cred-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.1 1.5 2.6-.2.9 2.4 2.2 1.4-.6 2.5 1 2.4-1.9 1.8-.3 2.6-2.5.6-1.6 2.1-2.4-.9-2.4.9-1.6-2.1-2.5-.6-.3-2.6L2.7 15l1-2.4-.6-2.5 2.2-1.4.9-2.4 2.6.2z"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg></span><h3>B.Sc. Information Technology · STI College</h3><p>Bachelor's degree completed in 2014 on a full scholarship.</p></div>
-      <div class="card"><span class="cred-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.1 1.5 2.6-.2.9 2.4 2.2 1.4-.6 2.5 1 2.4-1.9 1.8-.3 2.6-2.5.6-1.6 2.1-2.4-.9-2.4.9-1.6-2.1-2.5-.6-.3-2.6L2.7 15l1-2.4-.6-2.5 2.2-1.4.9-2.4 2.6.2z"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg></span><h3>Degree recognition · UAE Ministry of Higher Education</h3><p>Bachelor's degree recognised by the UAE Ministry of Higher Education and Scientific Research (MOHESR) in June 2026, with a positive DataFlow verification.</p></div>
-      <div class="card"><span class="cred-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.1 1.5 2.6-.2.9 2.4 2.2 1.4-.6 2.5 1 2.4-1.9 1.8-.3 2.6-2.5.6-1.6 2.1-2.4-.9-2.4.9-1.6-2.1-2.5-.6-.3-2.6L2.7 15l1-2.4-.6-2.5 2.2-1.4.9-2.4 2.6.2z"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg></span><h3>US equivalency</h3><p>Information Systems Analyst.</p></div>
+    <span class="label"><b>10</b> · Testimonials</span>
+    <h2>What colleagues say.</h2>
+    <div class="quotes">
+      <figure class="card quote">
+        <span class="qmark" aria-hidden="true">“</span>
+        <blockquote>Having worked with Dennis, I’ve consistently been impressed by his attention to detail, analytical mindset, and commitment to delivering measurable results. His ability to optimise campaign performance, interpret complex data, and identify opportunities for improvement reflects a strong understanding of performance marketing and its impact on business growth.</blockquote>
+        <figcaption><span class="av" aria-hidden="true">LB</span><span class="who"><b>Luis Beltran</b><span>Chief Marketing Officer (CMO) · 25+ Years Driving Growth</span></span><a class="li" href="https://www.linkedin.com/in/lbeltran/" target="_blank" rel="noopener" aria-label="Luis Beltran on LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.81c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.89h-4v-11Z"/></svg></a></figcaption>
+      </figure>
+      <figure class="card quote">
+        <span class="qmark" aria-hidden="true">“</span>
+        <blockquote>Dennis brings with him a wealth of experience in the real estate industry, which was clearly reflected in his understanding of client needs, market dynamics and property-related communications. His industry knowledge added valuable context to our work and helped align our marketing efforts with the expectations and behaviours of real estate audiences. He is also highly digitally savvy, contributing real value to our marketing team through his technical knowledge and solution-focused mindset. Dennis provided timely, effective support and approached tasks with initiative, creativity and a proactive attitude.</blockquote>
+        <figcaption><span class="av" aria-hidden="true">CD</span><span class="who"><b>Claire D’Aubney · Assoc CIPD</b><span>People Operations · HR Talent Acquisition</span></span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
+
 
 <!-- PAGE: ALL CASE STUDIES (#casestudies) -->
 <section class="sub" id="casestudies" hidden>
@@ -913,7 +938,7 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
       <nav aria-label="Portfolio sections">
         <h4>Portfolio</h4>
         <a href="#journey">Career</a><a href="#results">Results</a><a href="#case-studies">Case studies</a><a href="#about">Strategy</a>
-        <a href="#pipeline">How I work</a><a href="#toolkit">Toolkit &amp; reporting</a><a href="#community">Industry engagement</a><a href="#certifications">Certifications &amp; awards</a><a href="#credentials">Credentials</a><a href="#contact">Let's talk</a>
+        <a href="#pipeline">How I work</a><a href="#toolkit">Toolkit &amp; reporting</a><a href="#community">Industry engagement</a><a href="#certifications">Certifications &amp; credentials</a><a href="#testimonials">Testimonials</a><a href="#contact">Let's talk</a>
       </nav>
       <nav aria-label="More pages">
         <h4>More pages</h4>
