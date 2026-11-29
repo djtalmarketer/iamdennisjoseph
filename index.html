@@ -91,9 +91,9 @@ main>section:not(.hero):not(.sub)+section:not(.sub),main>section.contact{border-
 .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 32%}
 .badge{position:absolute;left:14px;bottom:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;background:rgba(18,14,24,.82);backdrop-filter:blur(10px);border:1px solid var(--line2);padding:10px 14px;border-radius:14px}
 .badge b{font-weight:600}
-.certs-hero{display:grid;gap:12px;margin-top:16px}
-.photo .certs-hero img{aspect-ratio:auto;object-fit:fill;object-position:center;display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.25);box-shadow:0 14px 34px -14px rgba(37,99,235,.55);cursor:zoom-in;transition:transform .25s}
-.certs-hero img:hover{transform:translateY(-2px)}
+.certs-hero{position:absolute;top:14px;right:14px;z-index:2;display:flex;flex-direction:column;gap:7px;width:clamp(104px,30%,150px)}
+.photo .certs-hero img{aspect-ratio:auto;object-fit:fill;display:block;width:100%;height:auto;border-radius:7px;box-shadow:0 6px 18px -6px rgba(0,0,0,.6);cursor:zoom-in;transition:transform .2s}
+.photo .certs-hero img:hover{transform:scale(1.04)}
 .badge span{color:var(--muted);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .badge .flag{width:20px;height:10px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 .funnel{display:flex;justify-content:space-between;margin-top:56px;position:relative;padding:22px 10px 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
@@ -453,11 +453,12 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
       <div class="photo">
         <div class="photo-in">
           <img src="img/me/hero.jpg" alt="Portrait of Dennis Joseph Bug-os" width="400" height="500">
+          <div class="certs-hero" aria-label="Certifications">
+            <img src="img/badge-google-ads.jpg" alt="Google Ads Certified" width="984" height="250" data-cap="Google Ads Certified">
+            <img src="img/badge-meta-ai-performance.jpg" alt="Meta Certified AI and Performance Marketing Specialist" width="984" height="284" data-cap="Meta Certified · AI and Performance Marketing Specialist">
+            <img src="img/badge-meta-digital-marketing.jpg" alt="Meta Certified Digital Marketing Associate" width="984" height="284" data-cap="Meta Certified · Digital Marketing Associate">
+          </div>
           <div class="badge"><b>Provident Real Estate</b><span>Digital Marketing Lead <svg class="flag" viewBox="0 0 1200 600" width="20" height="10" role="img" aria-label="Philippines"><rect width="1200" height="300" fill="#0038a8"/><rect y="300" width="1200" height="300" fill="#ce1126"/><path d="M0 0 519.6 300 0 600z" fill="#fff"/><g fill="#fcd116"><circle cx="180" cy="300" r="62"/><g stroke="#fcd116" stroke-width="22" stroke-linecap="round"><path d="M180 190v-40M180 410v40M70 300h-40M290 300h40M102 222l-28-28M258 378l28 28M258 222l28-28M102 378l-28 28"/></g><circle cx="62" cy="68" r="26"/><circle cx="62" cy="532" r="26"/><circle cx="455" cy="300" r="26"/></g></svg></span></div>
-        </div>
-        <div class="certs-hero" aria-label="Meta certifications">
-          <img src="img/badge-meta-ai-performance.jpg" alt="Meta Certified AI and Performance Marketing Specialist" width="984" height="284" data-cap="Meta Certified · AI and Performance Marketing Specialist">
-          <img src="img/badge-meta-digital-marketing.jpg" alt="Meta Certified Digital Marketing Associate" width="984" height="284" data-cap="Meta Certified · Digital Marketing Associate">
         </div>
       </div>
     </div>
