@@ -343,6 +343,17 @@ body.on-sub .sub:not([hidden]){display:block}
 .fig figcaption b{display:block;color:var(--text);font-weight:600;margin-bottom:3px}
 .sub{font-size:24px;letter-spacing:-.02em;margin:56px 0 4px}
 /* tool logos */
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:40px}
+.tool{display:flex;flex-direction:column;background:#fff;color:#16131c;border-radius:14px;padding:28px 28px 26px;min-height:200px;transition:transform .2s,box-shadow .2s}
+.tool:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(59,130,246,.6)}
+.tool-logo{height:52px;display:flex;align-items:center;margin-bottom:auto}
+.tool-logo img{max-height:52px;max-width:150px;width:auto;height:auto;object-fit:contain}
+.tool h3{font-size:18px;font-weight:700;letter-spacing:-.015em;margin:34px 0 4px;color:#16131c}
+.tool p{font-size:13.5px;color:#5d5868;line-height:1.45}
+.tool-more{background:var(--gradbtn);color:#fff}
+.tool-more h3,.tool-more p{color:#fff}.tool-more p{opacity:.85}
+.tool-more-ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:rgba(255,255,255,.18);margin-bottom:auto}
+.kit-page{margin-top:20px}
 .tool-logos{display:grid;grid-template-columns:repeat(9,1fr);gap:10px;margin-top:14px}
 .tool-logos span{background:#fff;border-radius:14px;height:62px;display:grid;place-items:center;padding:10px 12px}
 .tool-logos img{max-height:32px;max-width:100%;object-fit:contain}
@@ -401,6 +412,7 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
   .turn{grid-template-columns:1fr}
   .turn .ph{order:-1}.turn .ph img{min-height:0;aspect-ratio:16/9}
   .deals{grid-template-columns:repeat(4,1fr)}
+  .tools{grid-template-columns:repeat(3,1fr)}
   .tool-logos{grid-template-columns:repeat(6,1fr)}.tool-logos.few{grid-template-columns:repeat(4,1fr)}
   .pipe .card:not(:last-child):after{display:none}
 }
@@ -412,6 +424,7 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
   .keys,.why,.tiles,.lp-grid,.kit,.two,.journey,.pipe,.cs-grid,.wide,.capas{grid-template-columns:1fr}
   .mini{grid-template-columns:1fr 1fr}
   .tool-logos{grid-template-columns:repeat(3,1fr)}
+  .tools{grid-template-columns:1fr 1fr;gap:8px}.tool{padding:18px 16px;min-height:160px}.tool-logo,.tool-more-ic{height:40px}.tool-more-ic{width:40px}.tool-logo img{max-height:40px;max-width:110px}.tool h3{font-size:15.5px;margin-top:22px}.tool p{font-size:12.5px}
   .tool-logos.few{display:flex;flex-wrap:wrap;justify-content:center}.tool-logos.few span{width:calc((100% - 20px)/3)}
   .eng-card{flex-basis:78vw}.eng-tabs{flex-wrap:wrap;border-radius:24px}.eng-tabs button{padding:11px 15px;font-size:14px}
   .logo-row{gap:20px 30px}.logo-row img{height:24px}.logo-row img.t{height:36px}
@@ -718,25 +731,18 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
 <section id="tools">
   <div class="wrap">
     <span class="label"><b>07</b> · Toolkit &amp; reporting</span>
-    <h2>What I work with.</h2>
-    <div class="kit">
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><h3>Paid platforms</h3><ul><li>Google Ads &amp; DV360</li><li>Meta Ads Manager</li><li>TikTok &amp; Snapchat Ads</li><li>LinkedIn &amp; X Ads</li><li>Microsoft Advertising</li><li>Apple Search Ads</li></ul></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Tracking &amp; analytics</h3><ul><li>GA4 &amp; Tag Manager</li><li>Meta Pixel &amp; CAPI</li><li>Server-side tracking</li><li>Looker Studio &amp; Power BI</li><li>Supermetrics &amp; Tableau</li><li>Microsoft Clarity</li></ul></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11l2 2 4-4"/></svg></div><h3>CRM &amp; messaging</h3><ul><li>HubSpot &amp; Salesforce</li><li>Zoho &amp; Bitrix24</li><li>PropCRM</li><li>WhatsApp &amp; SMS</li><li>Email automation</li><li>Zapier</li></ul></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></div><h3>AI &amp; automation</h3><ul><li>ChatGPT</li><li>Claude</li><li>Google Gemini</li><li>Prompt engineering</li><li>AI dashboards</li><li>Workflow automation</li></ul></div>
+    <h2>Tools of the trade.</h2>
+    <p class="lede">The platforms I use day to day to run, track and report on campaigns.</p>
+    <div class="tools">
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-googleads.png" alt="Google Ads" loading="lazy"></span><h3>Google Ads</h3><p>Search, YouTube and Performance Max</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-meta.png" alt="Meta Ads Manager" loading="lazy"></span><h3>Meta Ads Manager</h3><p>Facebook and Instagram campaigns</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-salesforce.png" alt="Salesforce" loading="lazy"></span><h3>Salesforce</h3><p>CRM and sales pipeline</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-bitrix24.png" alt="Bitrix24" loading="lazy"></span><h3>Bitrix24</h3><p>CRM and team workflows</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-brandwatch.png" alt="Brandwatch" loading="lazy"></span><h3>Brandwatch</h3><p>Social listening and insights</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-propcrm.png" alt="PropCRM" loading="lazy"></span><h3>PropCRM</h3><p>Real estate CRM</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-tweetdeck.png" alt="TweetDeck" loading="lazy"></span><h3>TweetDeck</h3><p>X monitoring and scheduling</p></div>
+      <a class="tool tool-more" href="#toolkit"><span class="tool-more-ic" aria-hidden="true">→</span><h3>Full toolkit &amp; dashboards</h3><p>All 17 tools, my stack by discipline and the dashboards I built.</p></a>
     </div>
-    <div class="tool-logos few" aria-label="Tools I've used">
-      <span><img src="img/deck/t-googleads.png" alt="Google Ads" loading="lazy"></span>
-      <span><img src="img/deck/t-meta.png" alt="Meta" loading="lazy"></span>
-      <span><img src="img/deck/t-salesforce.png" alt="Salesforce" loading="lazy"></span>
-      <span><img src="img/deck/t-bitrix24.png" alt="Bitrix24" loading="lazy"></span>
-      <span><img src="img/deck/t-brandwatch.png" alt="Brandwatch" loading="lazy"></span>
-      <span><img src="img/deck/t-propcrm.png" alt="PropCRM" loading="lazy"></span>
-      <span><img src="img/deck/t-tweetdeck.png" alt="TweetDeck" loading="lazy"></span>
-    </div>
-    <div class="more-cta"><a class="btn" href="#toolkit">View full toolkit &amp; dashboards →</a></div>
-
-
   </div>
 </section>
 
@@ -982,25 +988,32 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
     <span class="label">Toolkit &amp; reporting</span>
     <h2>The full toolkit.</h2>
     <p class="lede">Every platform and tool I've worked with, and the dashboards I've built to report on them.</p>
-    <div class="tool-logos" aria-label="Tools I've used">
-      <span><img src="img/deck/t-googleads.png" alt="Google Ads" loading="lazy"></span>
-      <span><img src="img/deck/t-meta.png" alt="Meta" loading="lazy"></span>
-      <span><img src="img/deck/t-facebook.png" alt="Facebook Ads" loading="lazy"></span>
-      <span><img src="img/deck/t-instagram.png" alt="Instagram Ads" loading="lazy"></span>
-      <span><img src="img/deck/t-tiktok.png" alt="TikTok Ads" loading="lazy"></span>
-      <span><img src="img/deck/t-snapchat.png" alt="Snapchat Ads" loading="lazy"></span>
-      <span><img src="img/deck/t-linkedin.png" alt="LinkedIn Ads" loading="lazy"></span>
-      <span><img src="img/deck/t-hubspot.png" alt="HubSpot" loading="lazy"></span>
-      <span><img src="img/deck/t-salesforce.png" alt="Salesforce" loading="lazy"></span>
-      <span><img src="img/deck/t-bitrix24.png" alt="Bitrix24" loading="lazy"></span>
-      <span><img src="img/deck/t-propcrm.png" alt="PropCRM" loading="lazy"></span>
-      <span><img src="img/deck/t-mycrm.png" alt="myCRM" loading="lazy"></span>
-      <span><img src="img/deck/t-hootsuite.png" alt="Hootsuite" loading="lazy"></span>
-      <span><img src="img/deck/t-sproutsocial.png" alt="Sprout Social" loading="lazy"></span>
-      <span><img src="img/deck/t-buffer.png" alt="Buffer" loading="lazy"></span>
-      <span><img src="img/deck/t-brandwatch.png" alt="Brandwatch" loading="lazy"></span>
-      <span><img src="img/deck/t-tweetdeck.png" alt="TweetDeck" loading="lazy"></span>
-      <span><img src="img/deck/bu-aqardubai.png" alt="Aqar Dubai" loading="lazy"></span>
+    <div class="tools">
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-googleads.png" alt="Google Ads" loading="lazy"></span><h3>Google Ads</h3><p>Search, YouTube and Performance Max</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-meta.png" alt="Meta Ads Manager" loading="lazy"></span><h3>Meta Ads Manager</h3><p>Facebook and Instagram campaigns</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-salesforce.png" alt="Salesforce" loading="lazy"></span><h3>Salesforce</h3><p>CRM and sales pipeline</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-bitrix24.png" alt="Bitrix24" loading="lazy"></span><h3>Bitrix24</h3><p>CRM and team workflows</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-brandwatch.png" alt="Brandwatch" loading="lazy"></span><h3>Brandwatch</h3><p>Social listening and insights</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-propcrm.png" alt="PropCRM" loading="lazy"></span><h3>PropCRM</h3><p>Real estate CRM</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-tweetdeck.png" alt="TweetDeck" loading="lazy"></span><h3>TweetDeck</h3><p>X monitoring and scheduling</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-facebook.png" alt="Facebook Ads" loading="lazy"></span><h3>Facebook Ads</h3><p>Lead forms and paid social</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-instagram.png" alt="Instagram Ads" loading="lazy"></span><h3>Instagram Ads</h3><p>Reels and Stories placements</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-tiktok.png" alt="TikTok Ads" loading="lazy"></span><h3>TikTok Ads</h3><p>Short-form video campaigns</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-snapchat.png" alt="Snapchat Ads" loading="lazy"></span><h3>Snapchat Ads</h3><p>Lead generation on Snap</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-linkedin.png" alt="LinkedIn Ads" loading="lazy"></span><h3>LinkedIn Ads</h3><p>B2B and professional audiences</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-hubspot.png" alt="HubSpot" loading="lazy"></span><h3>HubSpot</h3><p>CRM and marketing automation</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-mycrm.png" alt="myCRM" loading="lazy"></span><h3>myCRM</h3><p>CRM and lead management</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-hootsuite.png" alt="Hootsuite" loading="lazy"></span><h3>Hootsuite</h3><p>Social media management</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-sproutsocial.png" alt="Sprout Social" loading="lazy"></span><h3>Sprout Social</h3><p>Social publishing and reporting</p></div>
+      <div class="tool"><span class="tool-logo"><img src="img/deck/t-buffer.png" alt="Buffer" loading="lazy"></span><h3>Buffer</h3><p>Social media scheduling</p></div>
+    </div>
+
+    <h3 class="sub">My stack by discipline</h3>
+    <div class="kit kit-page">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><h3>Paid platforms</h3><ul><li>Google Ads &amp; DV360</li><li>Meta Ads Manager</li><li>TikTok &amp; Snapchat Ads</li><li>LinkedIn &amp; X Ads</li><li>Microsoft Advertising</li><li>Apple Search Ads</li></ul></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Tracking &amp; analytics</h3><ul><li>GA4 &amp; Tag Manager</li><li>Meta Pixel &amp; CAPI</li><li>Server-side tracking</li><li>Looker Studio &amp; Power BI</li><li>Supermetrics &amp; Tableau</li><li>Microsoft Clarity</li></ul></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11l2 2 4-4"/></svg></div><h3>CRM &amp; messaging</h3><ul><li>HubSpot &amp; Salesforce</li><li>Zoho &amp; Bitrix24</li><li>PropCRM</li><li>WhatsApp &amp; SMS</li><li>Email automation</li><li>Zapier</li></ul></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></div><h3>AI &amp; automation</h3><ul><li>ChatGPT</li><li>Claude</li><li>Google Gemini</li><li>Prompt engineering</li><li>AI dashboards</li><li>Workflow automation</li></ul></div>
     </div>
 
     <h3 class="sub">Dashboards I built</h3>
