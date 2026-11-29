@@ -346,6 +346,8 @@ body.on-sub .sub:not([hidden]){display:block}
 .tool-logos{display:grid;grid-template-columns:repeat(9,1fr);gap:10px;margin-top:14px}
 .tool-logos span{background:#fff;border-radius:14px;height:62px;display:grid;place-items:center;padding:10px 12px}
 .tool-logos img{max-height:32px;max-width:100%;object-fit:contain}
+.tool-logos.few{grid-template-columns:repeat(7,1fr)}
+#toolkit .tool-logos{margin-top:34px}
 /* community */
 .eng-tabs{display:inline-flex;flex-wrap:nowrap;gap:4px;padding:6px;margin-top:34px;border:1px solid var(--line2);border-radius:999px;background:var(--card);max-width:100%;overflow-x:auto;scrollbar-width:none}
 .eng-tabs::-webkit-scrollbar{display:none}
@@ -399,7 +401,7 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
   .turn{grid-template-columns:1fr}
   .turn .ph{order:-1}.turn .ph img{min-height:0;aspect-ratio:16/9}
   .deals{grid-template-columns:repeat(4,1fr)}
-  .tool-logos{grid-template-columns:repeat(6,1fr)}
+  .tool-logos{grid-template-columns:repeat(6,1fr)}.tool-logos.few{grid-template-columns:repeat(4,1fr)}
   .pipe .card:not(:last-child):after{display:none}
 }
 @media (max-width:640px){
@@ -410,6 +412,7 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
   .keys,.why,.tiles,.lp-grid,.kit,.two,.journey,.pipe,.cs-grid,.wide,.capas{grid-template-columns:1fr}
   .mini{grid-template-columns:1fr 1fr}
   .tool-logos{grid-template-columns:repeat(3,1fr)}
+  .tool-logos.few{display:flex;flex-wrap:wrap;justify-content:center}.tool-logos.few span{width:calc((100% - 20px)/3)}
   .eng-card{flex-basis:78vw}.eng-tabs{flex-wrap:wrap;border-radius:24px}.eng-tabs button{padding:11px 15px;font-size:14px}
   .logo-row{gap:20px 30px}.logo-row img{height:24px}.logo-row img.t{height:36px}
   .step.now{grid-column:auto;padding-right:28px;padding-top:0;min-height:0}
@@ -440,7 +443,7 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
       <a href="#performance">Results</a>
       <a href="#case-studies">Case studies</a>
       <a href="#creatives">Work</a>
-      <a href="#toolkit">Toolkit</a>
+      <a href="#tools">Toolkit</a>
       <a href="#community">Industry</a>
     </nav>
     <a class="btn primary" href="#contact">Let's talk</a>
@@ -712,7 +715,7 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
 </section>
 
 <!-- 06 TOOLKIT -->
-<section id="toolkit">
+<section id="tools">
   <div class="wrap">
     <span class="label"><b>07</b> · Toolkit &amp; reporting</span>
     <h2>What I work with.</h2>
@@ -722,33 +725,17 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11l2 2 4-4"/></svg></div><h3>CRM &amp; messaging</h3><ul><li>HubSpot &amp; Salesforce</li><li>Zoho &amp; Bitrix24</li><li>PropCRM</li><li>WhatsApp &amp; SMS</li><li>Email automation</li><li>Zapier</li></ul></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></div><h3>AI &amp; automation</h3><ul><li>ChatGPT</li><li>Claude</li><li>Google Gemini</li><li>Prompt engineering</li><li>AI dashboards</li><li>Workflow automation</li></ul></div>
     </div>
-    <div class="tool-logos" aria-label="Tools I've used">
+    <div class="tool-logos few" aria-label="Tools I've used">
       <span><img src="img/deck/t-googleads.png" alt="Google Ads" loading="lazy"></span>
       <span><img src="img/deck/t-meta.png" alt="Meta" loading="lazy"></span>
-      <span><img src="img/deck/t-facebook.png" alt="Facebook Ads" loading="lazy"></span>
-      <span><img src="img/deck/t-instagram.png" alt="Instagram Ads" loading="lazy"></span>
-      <span><img src="img/deck/t-tiktok.png" alt="TikTok Ads" loading="lazy"></span>
-      <span><img src="img/deck/t-snapchat.png" alt="Snapchat Ads" loading="lazy"></span>
-      <span><img src="img/deck/t-linkedin.png" alt="LinkedIn Ads" loading="lazy"></span>
-      <span><img src="img/deck/t-hubspot.png" alt="HubSpot" loading="lazy"></span>
       <span><img src="img/deck/t-salesforce.png" alt="Salesforce" loading="lazy"></span>
       <span><img src="img/deck/t-bitrix24.png" alt="Bitrix24" loading="lazy"></span>
-      <span><img src="img/deck/t-propcrm.png" alt="PropCRM" loading="lazy"></span>
-      <span><img src="img/deck/t-mycrm.png" alt="myCRM" loading="lazy"></span>
-      <span><img src="img/deck/t-hootsuite.png" alt="Hootsuite" loading="lazy"></span>
-      <span><img src="img/deck/t-sproutsocial.png" alt="Sprout Social" loading="lazy"></span>
-      <span><img src="img/deck/t-buffer.png" alt="Buffer" loading="lazy"></span>
       <span><img src="img/deck/t-brandwatch.png" alt="Brandwatch" loading="lazy"></span>
+      <span><img src="img/deck/t-propcrm.png" alt="PropCRM" loading="lazy"></span>
       <span><img src="img/deck/t-tweetdeck.png" alt="TweetDeck" loading="lazy"></span>
-      <span><img src="img/deck/bu-aqardubai.png" alt="Aqar Dubai" loading="lazy"></span>
     </div>
+    <div class="more-cta"><a class="btn" href="#toolkit">View full toolkit &amp; dashboards →</a></div>
 
-    <h3 class="sub">Dashboards I built</h3>
-    <div class="wide">
-      <figure class="card fig"><img src="img/deck/dash-campaign-overview.jpg" alt="Power BI campaign performance dashboard" loading="lazy" data-cap="Power BI campaign performance dashboard"><figcaption><b>Campaign performance (Power BI)</b>One view of spend, leads, CPL, lead quality, contact time, deals, commission and ROI across channels.</figcaption></figure>
-      <figure class="card fig"><img src="img/deck/dash-sentiment.jpg" alt="Campaign sentiment analysis dashboard" loading="lazy" data-cap="Campaign sentiment analysis dashboard"><figcaption><b>Campaign sentiment analysis</b>Sales feedback per lead (positive, neutral, negative, junk, unreachable) tied back to each campaign.</figcaption></figure>
-      <figure class="card fig"><img src="img/deck/dash-monthly-recap.jpg" alt="Monthly marketing recap dashboard" loading="lazy" data-cap="Monthly marketing recap"><figcaption><b>Monthly recap</b>Spend, CTR, leads, CPL, qualified leads, closed deals, commission and ROI by month.</figcaption></figure>
-    </div>
 
   </div>
 </section>
@@ -988,6 +975,43 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
   </div>
 </section>
 
+<!-- PAGE: FULL TOOLKIT (#toolkit) -->
+<section class="sub" id="toolkit" hidden>
+  <div class="wrap">
+    <a class="back" href="#tools">← Back to portfolio</a>
+    <span class="label">Toolkit &amp; reporting</span>
+    <h2>The full toolkit.</h2>
+    <p class="lede">Every platform and tool I've worked with, and the dashboards I've built to report on them.</p>
+    <div class="tool-logos" aria-label="Tools I've used">
+      <span><img src="img/deck/t-googleads.png" alt="Google Ads" loading="lazy"></span>
+      <span><img src="img/deck/t-meta.png" alt="Meta" loading="lazy"></span>
+      <span><img src="img/deck/t-facebook.png" alt="Facebook Ads" loading="lazy"></span>
+      <span><img src="img/deck/t-instagram.png" alt="Instagram Ads" loading="lazy"></span>
+      <span><img src="img/deck/t-tiktok.png" alt="TikTok Ads" loading="lazy"></span>
+      <span><img src="img/deck/t-snapchat.png" alt="Snapchat Ads" loading="lazy"></span>
+      <span><img src="img/deck/t-linkedin.png" alt="LinkedIn Ads" loading="lazy"></span>
+      <span><img src="img/deck/t-hubspot.png" alt="HubSpot" loading="lazy"></span>
+      <span><img src="img/deck/t-salesforce.png" alt="Salesforce" loading="lazy"></span>
+      <span><img src="img/deck/t-bitrix24.png" alt="Bitrix24" loading="lazy"></span>
+      <span><img src="img/deck/t-propcrm.png" alt="PropCRM" loading="lazy"></span>
+      <span><img src="img/deck/t-mycrm.png" alt="myCRM" loading="lazy"></span>
+      <span><img src="img/deck/t-hootsuite.png" alt="Hootsuite" loading="lazy"></span>
+      <span><img src="img/deck/t-sproutsocial.png" alt="Sprout Social" loading="lazy"></span>
+      <span><img src="img/deck/t-buffer.png" alt="Buffer" loading="lazy"></span>
+      <span><img src="img/deck/t-brandwatch.png" alt="Brandwatch" loading="lazy"></span>
+      <span><img src="img/deck/t-tweetdeck.png" alt="TweetDeck" loading="lazy"></span>
+      <span><img src="img/deck/bu-aqardubai.png" alt="Aqar Dubai" loading="lazy"></span>
+    </div>
+
+    <h3 class="sub">Dashboards I built</h3>
+    <div class="wide">
+      <figure class="card fig"><img src="img/deck/dash-campaign-overview.jpg" alt="Power BI campaign performance dashboard" loading="lazy" data-cap="Power BI campaign performance dashboard"><figcaption><b>Campaign performance (Power BI)</b>One view of spend, leads, CPL, lead quality, contact time, deals, commission and ROI across channels.</figcaption></figure>
+      <figure class="card fig"><img src="img/deck/dash-sentiment.jpg" alt="Campaign sentiment analysis dashboard" loading="lazy" data-cap="Campaign sentiment analysis dashboard"><figcaption><b>Campaign sentiment analysis</b>Sales feedback per lead (positive, neutral, negative, junk, unreachable) tied back to each campaign.</figcaption></figure>
+      <figure class="card fig"><img src="img/deck/dash-monthly-recap.jpg" alt="Monthly marketing recap dashboard" loading="lazy" data-cap="Monthly marketing recap"><figcaption><b>Monthly recap</b>Spend, CTR, leads, CPL, qualified leads, closed deals, commission and ROI by month.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <!-- 11 CONTACT -->
 <section class="contact" id="contact">
   <div class="wrap">
@@ -1017,11 +1041,11 @@ dialog.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;borde
       <nav aria-label="Portfolio sections">
         <h4>Portfolio</h4>
         <a href="#journey">Career</a><a href="#performance">Results</a><a href="#case-studies">Case studies</a><a href="#about">Strategy</a>
-        <a href="#pipeline">How I work</a><a href="#toolkit">Toolkit &amp; reporting</a><a href="#community">Industry engagement</a><a href="#certifications">Certifications &amp; credentials</a><a href="#recommendations">Testimonials</a><a href="#contact">Let's talk</a>
+        <a href="#pipeline">How I work</a><a href="#tools">Toolkit &amp; reporting</a><a href="#community">Industry engagement</a><a href="#certifications">Certifications &amp; credentials</a><a href="#recommendations">Testimonials</a><a href="#contact">Let's talk</a>
       </nav>
       <nav aria-label="More pages">
         <h4>More pages</h4>
-        <a href="#results">Betterhomes results</a><a href="#howiwork">What I bring</a><a href="#casestudies">All case studies</a><a href="#creatives">Landing pages &amp; creative</a><a href="#testimonials">Full testimonials</a><a href="DENNIS-CV-2026.pdf" target="_blank" rel="noopener">Download CV</a>
+        <a href="#results">Betterhomes results</a><a href="#howiwork">What I bring</a><a href="#toolkit">Full toolkit &amp; dashboards</a><a href="#casestudies">All case studies</a><a href="#creatives">Landing pages &amp; creative</a><a href="#testimonials">Full testimonials</a><a href="DENNIS-CV-2026.pdf" target="_blank" rel="noopener">Download CV</a>
       </nav>
       <div>
         <h4>Contact</h4>
@@ -1176,7 +1200,7 @@ lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
 })();
 
 // Sub pages: #casestudies and #creatives show on their own; any other link returns to the portfolio.
-const SUBS = ["casestudies", "creatives", "testimonials", "howiwork", "results"];
+const SUBS = ["casestudies", "creatives", "testimonials", "howiwork", "results", "toolkit"];
 function route(){
   const h = decodeURIComponent(location.hash.slice(1));
   const onSub = SUBS.includes(h);
